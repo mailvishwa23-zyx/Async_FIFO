@@ -20,7 +20,7 @@
 //////////////////////////////////////////////////////////////////////////////////
 
 
-odule fifo_check_empty#(
+module fifo_check_empty#(
     parameter   DEPTH = 16,
     localparam ADDR_WIDTH = $clog2(DEPTH) +1
 )(
