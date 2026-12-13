@@ -51,11 +51,9 @@ module fifo_check_full#(
 always @(posedge wclk or negedge wrst_n) begin
     if(!wrst_n)begin
         w_ptr <= 1'b0;
-
     end else begin
         if(!wr_full && wen) begin
             w_ptr <= w_ptr +1;
-
         end
     end
 end
