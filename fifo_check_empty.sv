@@ -20,7 +20,7 @@
 //////////////////////////////////////////////////////////////////////////////////
 
 
-module fifo_check_empty#(
+odule fifo_check_empty#(
     parameter   DEPTH = 16,
     localparam ADDR_WIDTH = $clog2(DEPTH) +1
 )(
@@ -34,5 +34,26 @@ module fifo_check_empty#(
     );
 
 
+    logic [ADDR_WIDTH-1:0] w_ptr,r_ptr;
+
+    assign rd_empty = (!rrst_n)?1'b0:(w_ptr == r_ptr);
+    assign r_ptr_gray = (r_ptr >> 1) ^r_ptr;
+    assign r_ptr_op = r_ptr[ADDR_WIDTH-2:0];
+    
+    genvar i;
+    generate
+        for (i = 0 ; i<ADDR_WIDTH ; i = i+1 ) begin :g2b
+            assign w_ptr[i] = (!rrst_n)?1'b0:^(w_ptr_gray>>i);
+        end
+    endgenerate
+
+
+always @(posedge rclk or negedge rrst_n) begin
+    if(!rrst_n)begin
+        r_ptr <= 1'b0;
+    end else if(!rr_empty && rden) begin
+        r_ptr <= r_ptr +1;
+    end
+end  
 
 endmodule
