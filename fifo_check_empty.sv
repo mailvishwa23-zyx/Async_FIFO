@@ -51,7 +51,7 @@ module fifo_check_empty#(
 always @(posedge rclk or negedge rrst_n) begin
     if(!rrst_n)begin
         r_ptr <= 1'b0;
-    end else if(!rr_empty && rden) begin
+    end else if(!rd_empty && rden) begin
         r_ptr <= r_ptr +1;
     end
 end  
