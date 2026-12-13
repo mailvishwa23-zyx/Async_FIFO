@@ -63,7 +63,7 @@ module top#(
         .rden(rden),
         .rclk(rclk),
         .rrst_n(rrst_n),
-        .r_ptr_op(r_ptr_op),
+        .r_ptr_op(r_ptr_bin),
         .r_ptr_gray(r_ptr_gray_ip),
         .w_ptr_gray(w_ptr_gray_op),
         .rd_empty(rd_empty)
@@ -80,7 +80,7 @@ module top#(
         .wr_full(wr_full)
     );
 
-    synchronizer #(.ADDR_WIDTH(ADDR_WIDTH)) r2w
+    synchronizer #(.DATA_WIDTH(ADDR_WIDTH)) r2w
     (
         .clk(wclk),
         .rst_n(wrst_n),
@@ -88,7 +88,7 @@ module top#(
         .op(r_ptr_gray_op)
     );
 
-    synchronizer #(.ADDR_WIDTH(ADDR_WIDTH)) w2r
+    synchronizer #(.DATA_WIDTH(ADDR_WIDTH)) w2r
     (
         .clk(rclk),
         .rst_n(rrst_n),
