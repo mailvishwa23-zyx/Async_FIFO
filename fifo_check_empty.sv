@@ -27,11 +27,12 @@ module fifo_check_empty#(
     input logic rden,
     input logic rclk,
     input logic rrst_n,
-    output logic [ADDR_WIDTH-1:0] rptr,
-    input logic [ADDR_WIDTH-1:0] wptr,
+    output logic [ADDR_WIDTH-1:0] r_ptr_op,
+    output logic [ADDR_WIDTH-1:0] r_ptr_gray,
+    input logic [ADDR_WIDTH-1:0] w_ptr_gray,
     output logic rd_empty
     );
 
-    
+
 
 endmodule

@@ -20,10 +20,11 @@
 //////////////////////////////////////////////////////////////////////////////////
 
 
+
 module fifo_mem#(
     parameter DATA_WIDTH = 8,
-    parameter DEPTH = 16,
-    localparam ADDR_WIDTH = $clog2(DEPTH)
+    parameter DEPTH = 1024,
+    localparam ADDR_WIDTH = $clog2(DEPTH) 
 )(
     input logic [DATA_WIDTH-1:0] wdata,
     input logic wen,wr_full,
@@ -33,10 +34,16 @@ module fifo_mem#(
     input logic ren,rd_empty,
     input logic wclk,rclk
     );
-
-
-
     
+    (* ram_style = "block" *)
+    reg [DATA_WIDTH - 1:0] fifo_mem [0:DEPTH - 1];
 
+    always@(posedge wclk) begin
+        if(wen && !wr_full) fifo_mem[w_ptr] <= wdata;
+    end
+
+    always @(posedge rclk) begin
+        if(ren && !rd_empty) rdata <= fifo_mem[r_ptr];
+    end
 
 endmodule
