@@ -34,6 +34,8 @@ module fifo_mem#(
     input logic wclk,rclk
     );
 
+
+
     
 
 
