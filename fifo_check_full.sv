@@ -20,16 +20,21 @@
 //////////////////////////////////////////////////////////////////////////////////
 
 
-module fifo_check_full#(
-    parameter   DEPTH = 16,
-    localparam ADDR_WIDTH = $clog2(DEPTH) +1
+module fifo_mem#(
+    parameter DATA_WIDTH = 8,
+    parameter DEPTH = 16,
+    localparam ADDR_WIDTH = $clog2(DEPTH)
 )(
-    input logic wen,
-    input logic wclk,
-    input logic wrst_n,
-    output logic [ADDR_WIDTH-1:0] wptr,
-    input logic [ADDR_WIDTH-1:0] rptr,
-    output logic wr_full
+    input logic [DATA_WIDTH-1:0] wdata,
+    input logic wen,wr_full,
+    input logic [ADDR_WIDTH-1:0] w_ptr,
+    input logic [ADDR_WIDTH-1:0] r_ptr,
+    output logic [DATA_WIDTH-1:0] rdata,
+    input logic ren,rd_empty,
+    input logic wclk,rclk
     );
+
+    
+
 
 endmodule

@@ -27,7 +27,8 @@ module fifo_mem#(
 )(
     input logic [DATA_WIDTH-1:0] wdata,
     input logic wen,wr_full,
-    input logic [ADDR_WIDTH-1:0] waddr,
+    input logic [ADDR_WIDTH-1:0] w_ptr,
+    input logic [ADDR_WIDTH-1:0] r_ptr,
     output logic [DATA_WIDTH-1:0] rdata,
     input logic ren,rd_empty,
     input logic wclk,rclk
