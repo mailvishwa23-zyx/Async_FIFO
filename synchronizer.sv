@@ -21,8 +21,23 @@
 
 
 module synchronizer#(
-
+    parameter DATA_WIDTH = 5
 )(
-
+    input clk,rst_n,
+    input logic [DATA_WIDTH-1:0] ip,
+    output logic [DATA_WIDTH-1:0]op
     );
+
+    reg [DATA_WIDTH-1:0]sync_pipe = 1'b0;
+
+    always @(posedge clk or negedge rst_n) begin
+        if(!rst_n)begin
+            sync_pipe = 1'b0;
+            op = 1'b0;
+        end else begin
+            sync_pipe <= ip;
+            op <= sync_pipe;
+        end
+    end
+
 endmodule

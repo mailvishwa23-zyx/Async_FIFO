@@ -20,7 +20,16 @@
 //////////////////////////////////////////////////////////////////////////////////
 
 
-module fifo_check_full(
-
+module fifo_check_full#(
+    parameter   DEPTH = 16,
+    localparam ADDR_WIDTH = $clog2(DEPTH) +1
+)(
+    input logic wen,
+    input logic wclk,
+    input logic wrst_n,
+    output logic [ADDR_WIDTH-1:0] wptr,
+    input logic [ADDR_WIDTH-1:0] rptr,
+    output logic wr_full
     );
+
 endmodule

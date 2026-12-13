@@ -20,7 +20,18 @@
 //////////////////////////////////////////////////////////////////////////////////
 
 
-module fifo_check_empty(
-
+module fifo_check_empty#(
+    parameter   DEPTH = 16,
+    localparam ADDR_WIDTH = $clog2(DEPTH) +1
+)(
+    input logic rden,
+    input logic rclk,
+    input logic rrst_n,
+    output logic [ADDR_WIDTH-1:0] rptr,
+    input logic [ADDR_WIDTH-1:0] wptr,
+    output logic rd_empty
     );
+
+    
+
 endmodule
